@@ -1,0 +1,38 @@
+Corc the Cyborg avatar
+Copyright (c) 2026 Chase Jepson
+
+1. Corc artwork: not under the MIT License
+
+The Corc character, its artwork and its animations are not under the MIT License,
+and this repository gives no license to reuse them. Chase Jepson made them with
+AI help. They are not hand-drawn: the first image was generated with ChatGPT, and
+the vector art and animations were built from it with AI tools.
+
+Copyright law in many countries protects only what a person created, so parts of
+this artwork may have no copyright. Chase Jepson reserves all rights that exist in
+it, and claims none beyond those.
+
+Corc is the character of Chase Jepson's app, Corc the Cyborg. Please do not use
+Corc, its name or its look as the face of another project or product.
+
+This covers:
+
+- rig/corc-vector.svg
+- rig/corc-animations.js
+- test/fixtures/first-animations.js (an earlier version of the animations)
+- corc.png
+- index.html, where it holds the drawing
+
+You may run this repository and read how it works. To use the rig in your own
+project, replace these files with your own character.
+
+2. Code: MIT License
+
+Everything else. See LICENSE.
+
+3. Third-party material
+
+None is included: no library, no font, no sound. The drawing was traced from the
+first image with VTracer and Potrace. Those programs are not in this repository.
+
+ChatGPT is a trademark of OpenAI. This project has no connection to OpenAI.

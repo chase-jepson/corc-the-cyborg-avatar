@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corc the Cyborg: animation playground</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;color:#2d3c32;background:#eff1eb}
+*{box-sizing:border-box}
+body{margin:0;padding:24px}
+main{max-width:1240px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0 0 4px;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em}
+p{margin:0}
+.subtitle,.hint,.note{color:#5c6a5f;font-size:.875rem}
+.status{background:#e2eadf;color:#3f5945;border-radius:99px;padding:8px 13px;font-weight:700;font-size:.875rem}
+.layout{display:grid;grid-template-columns:minmax(520px,1.3fr) minmax(340px,.7fr);gap:18px}
+.card{border:1px solid #d9e0d6;border-radius:20px;background:#fffdfa;box-shadow:0 8px 25px #2e402c0b;min-width:0}
+.stage-card{padding:16px}
+.stage{min-height:530px;display:grid;place-items:center;background:radial-gradient(circle at 50% 46%,#fafbf7,#e8ebe3);border-radius:15px;overflow:hidden}
+.avatar{height:300px;width:auto;max-width:82%;overflow:visible}
+.toolbar,.timeline-row,.speed-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 2px 0}
+button{font:inherit;font-size:.875rem;color:#324739;background:#fff;border:1px solid #c9d3c7;border-radius:99px;min-height:36px;padding:6px 13px;cursor:pointer}
+button:hover{border-color:#5a785d}
+button:focus-visible,input:focus-visible{outline:3px solid #4f7f68;outline-offset:2px}
+button[aria-pressed=true]{color:#fff;background:#506d56;border-color:#506d56}
+button:disabled{opacity:.48;cursor:default}
+.label{font-size:.75rem;color:#5c6a5f;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.mode{display:inline-flex;border:1px solid #cbd6c8;border-radius:99px;padding:3px;background:#edf2eb;position:relative}
+.mode label{cursor:pointer;padding:6px 12px;border-radius:99px;font-size:.875rem}
+.mode input{position:absolute;opacity:0;width:1px;height:1px}
+.mode label:has(input:checked){background:#506d56;color:#fff}
+.mode label:has(input:focus-visible){outline:3px solid #4f7f68}
+.timeline-row{gap:12px}
+.timeline-row input{flex:1;min-width:150px}
+.time{font-size:.8rem;color:#5c6a5f;min-width:95px;font-variant-numeric:tabular-nums}
+.speed-row{font-size:.875rem;color:#4b5f50}
+.speed-row input{width:155px}
+.note{line-height:1.45;margin:12px 2px 0}
+.control-card{padding:18px}
+.control-card h2{font-size:1.1rem;margin:0 0 4px}
+.category{padding:13px 0;border-top:1px solid #e4e9e1}
+.category h3{font-size:.75rem;letter-spacing:.08em;color:#5c6a5f;margin:0 0 9px;text-transform:uppercase}
+.animation-grid{display:flex;gap:7px;flex-wrap:wrap}
+.hint{margin:0 0 15px}
+#capture-status{font-size:.8rem}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.stage{min-height:450px}}
+@media(max-width:590px){body{padding:14px}.stage{min-height:340px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Corc the Cyborg</h1><p class="subtitle">One layered SVG, eighteen animations, no libraries</p></div>
+<span class="status" aria-live="polite">Active: <span id="active-name">Neutral</span></span>
+</header>
+<div class="layout">
+<section class="card stage-card" aria-label="Corc preview">
+<div class="stage"><!-- SVG --></div>
+<div class="toolbar"><button id="stop" type="button">Stop</button><button id="pause" type="button" disabled>Pause</button><button type="button" id="capture-frame">Save this frame</button><span id="capture-status" role="status"></span></div>
+<div class="toolbar"><span class="label">Short animations</span><div class="mode" role="radiogroup" aria-label="Short animations"><label><input type="radio" name="playback-mode" value="reset">Play once</label><label><input type="radio" name="playback-mode" value="replay" checked>Repeat</label></div></div>
+<div class="toolbar"><span class="label">Size</span><!-- SIZES --></div>
+<div class="timeline-row"><label class="label" for="timeline">Timeline</label><input id="timeline" type="range" min="0" max="1" step="1" value="0" disabled><span class="time" id="time-readout">0.00s / 0.00s</span></div>
+<div class="speed-row"><label for="speed">Playback speed</label><input id="speed" type="range" min="0.25" max="2.5" step="0.05" value="1"><span id="speed-value">1.00×</span></div>
+<p class="note">Drag the timeline to hold one frame, then press Resume.</p>
+</section>
+<aside class="card control-card">
+<h2>Animations</h2>
+<p class="hint">Select one to play it. Select it again to stop.</p>
+<!-- SECTIONS -->
+</aside>
+</div>
+</main>
+<!-- SCRIPTS -->
+</body>
+</html>
